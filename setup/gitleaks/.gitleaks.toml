@@ -1,0 +1,16 @@
+# Lunaciro gitleaks config. Copy to the root of a project as .gitleaks.toml.
+# Extends the default ruleset; add allowlist entries only for confirmed false positives.
+
+title = "Lunaciro gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Files that are known to produce false positives"
+paths = [
+  '''(^|/)package-lock\.json$''',
+  '''(^|/)pnpm-lock\.yaml$''',
+  '''(^|/)yarn\.lock$''',
+  '''(^|/)\.env\.example$''',
+]

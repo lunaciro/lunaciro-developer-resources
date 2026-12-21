@@ -8,7 +8,7 @@ Lunaciro's shared home for how we build: our values, development philosophy, dev
 |---|---|
 | [Values](docs/values.md) | Draft |
 | Development philosophy | Coming soon |
-| Developer setup (gitleaks, pre-commit, CI) | Coming soon |
+| [Developer setup](docs/developer-setup.md) (gitleaks, pre-commit, CI) | Draft |
 | AI usage | Coming soon |
 | Security checklists | Coming soon |
 | Shared skills | Coming soon |
@@ -21,7 +21,7 @@ Folders are created as they gain content.
 ```
 docs/        values, philosophy, developer-setup, ai-usage
 security/    checklists
-setup/       gitleaks, pre-commit, CI snippets
+setup/       gitleaks config, pre-commit config, CI workflow (copy into projects)
 skills/      shared Claude skills, one folder per skill
 design/      branding guides and assets (logos, etc.)
 ```
