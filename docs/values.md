@@ -24,7 +24,7 @@ We use AI, but we are not vibe coders. From day one we work with a strong securi
 
 We build in the open and share what we make.
 
-*How this shows up:* our license and contribution guidelines (coming soon; license not yet chosen).
+*How this shows up:* our [license](../README.md) (MIT for code, CC BY 4.0 for prose) and contribution guidelines (coming soon).
 
 ## No money grabs, privacy, and children
 

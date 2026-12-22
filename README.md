@@ -9,6 +9,8 @@ Lunaciro's shared home for how we build: our values, development philosophy, dev
 | [Values](docs/values.md) | Draft |
 | Development philosophy | Coming soon |
 | [Developer setup](docs/developer-setup.md) (gitleaks, pre-commit, CI) | Draft |
+| [New repo setup guide](docs/new-repo-setup.md) (repo settings, rulesets, signed commits, Snyk) | Draft |
+| TypeScript template: [`lunaciro-typescript-template`](https://github.com/lunaciro/lunaciro-typescript-template) (lefthook, gitleaks, CI) | Published |
 | AI usage | Coming soon |
 | Security checklists | Coming soon |
 | Shared skills | Coming soon |
@@ -26,4 +28,6 @@ skills/      shared Claude skills, one folder per skill
 design/      branding guides and assets (logos, etc.)
 ```
 
-License: TODO (open source, license not yet chosen)
+Working config (hooks, CI, lint) lives in the template repos; this repo holds the guides that explain them.
+
+License: code, configuration and snippets are [MIT](LICENSE). Prose (guides, values and other documentation) is [CC BY 4.0](LICENSE-docs).
