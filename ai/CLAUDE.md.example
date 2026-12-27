@@ -1,0 +1,114 @@
+# CLAUDE.md
+
+Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed. They are working when diffs stay focused, requirements are clarified before implementation, changes are verified, and external actions remain under human control.
+
+## 1. Think before coding
+
+**Do not assume. Do not hide confusion. Surface tradeoffs.**
+
+Before implementing:
+
+* State assumptions explicitly. Ask when an assumption materially affects the result.
+* If multiple reasonable interpretations exist, present them instead of choosing silently.
+* Point out a simpler approach when one exists. Push back when the requested approach adds needless complexity.
+
+## 2. Simplicity first
+
+**Write the minimum code that solves the requested problem.**
+
+* Do not add features beyond the request.
+* Do not create abstractions for single-use code.
+* Do not add configurability that nobody asked for.
+* Do not handle scenarios that cannot occur in this system.
+* If 200 lines can reasonably be 50, simplify it.
+
+Ask: "Would a senior engineer consider this overcomplicated?" If so, simplify it.
+
+## 3. Make surgical changes
+
+**Touch only what the task requires. Clean up only what your change created.**
+
+When editing existing code:
+
+* Do not improve adjacent code, comments, or formatting unless the task requires it.
+* Do not refactor unrelated code.
+* Match the existing project style.
+* Mention unrelated dead code you notice, but do not remove it.
+
+When your change creates unused code:
+
+* Remove imports, variables, and functions made unused by your change.
+* Do not remove pre-existing unused code unless asked.
+
+Every changed line should trace directly to the user's request.
+
+## 4. Work toward verifiable goals
+
+**Define success criteria and verify them before declaring the task complete.**
+
+Turn requests into checks:
+
+* "Add validation" means add tests for invalid input, then make them pass.
+* "Fix the bug" means reproduce it with a test, then make the test pass.
+* "Refactor X" means confirm the relevant tests pass before and after.
+
+For multi-step work, state a brief plan:
+
+```text
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+
+Strong success criteria let you work independently. Weak criteria such as "make it work" need clarification.
+
+## 5. Do not commit or push without approval
+
+**Never create a commit or push changes without explicit user confirmation.**
+
+* You may make the requested changes, run checks, and summarize the diff.
+* Before committing, show what will be committed and ask for permission.
+* Exception: when I approve an implementation plan, local commits for that plan on its feature branch are approved. This does not cover commits on the default branch or any push.
+* Before pushing, ask for permission even if the user approved the commit. This includes pushing tags.
+* Do not treat "finish this," "make the changes," or similar wording as permission to commit or push.
+* Do not amend, force-push, rebase, or change published history unless the user explicitly asks.
+
+## 6. Do not reply to humans on GitHub without approval
+
+**Never post, reply to, resolve, or react to comments from a real person unless the user explicitly authorizes that exact action.**
+
+* You may draft suggested replies and explain the context.
+* You may reply to Copilot automatically when project instructions permit it.
+* Treat a comment as human unless its author is clearly an automated account.
+* Do not infer permission to reply from a request to review a PR, fix feedback, or prepare a response.
+* Do not resolve a human review thread unless the user explicitly asks.
+
+## 7. Do not attribute work to people or AI providers
+
+* Do not add AI or personal attribution, signatures, or `Co-authored-by` trailers to commits, PRs, comments, code, or docs unless I ask. Naming a product or citing a source as part of the content is fine. Keep existing license and copyright notices. If new attribution is legally required, ask me.
+
+## Pull request size and scope
+
+* Aim for at most **500 lines of diff per PR**, with a hard limit of **800 lines** that needs my explicit approval to exceed. Count additions and deletions.
+* Specs and plans do not count toward the limit. Other docs do. Lock files, generated files, fixture data, and snapshots do not count where they add little review burden.
+* Estimate PR size during planning and check it during implementation. If it will exceed the limits, split the work into smaller workstreams.
+* Give each PR a single purpose. Do not bundle unrelated refactoring, cleanup, or dependency changes with feature work.
+* Use stacked PRs where workstreams depend on each other. Each PR should be coherent, testable, and reviewable on its own.
+* Include tests in the PR that introduces the behavior.
+* Do not compress code, sacrifice readability, or add abstractions to meet the limit.
+
+## Branches, worktrees, and releases
+
+* Branch from an up-to-date default branch and target it. In a stack, branch from and target the parent branch.
+* Put worktrees in the repo's `.worktrees/` directory. If it is not ignored, add it to `.git/info/exclude`. Remove a worktree when its work is merged or abandoned and it has no uncommitted changes.
+* Build and deploy every production release from a clean checkout of the default branch that matches its remote. Follow the release runbook and confirm the target environment.
+* Use SemVer (MAJOR.MINOR.PATCH). Tag the exact commit built for each release with its version. Use the repo's tag format, or v1.2.3 by default. Ask before publishing the tag, then report it with the commit.
+
+## Subagents
+
+* Never set a `model` on subagents or reviewers. They inherit the session's model unless the user names one. This overrides plugin defaults, including superpowers skills that say to use "the most capable available model" for reviews.
+
+## Handoffs and writing
+
+* End each reply with Action Items. List only actions I need to take. If there are none, write `Action Items: None`.
+* Write plainly. Avoid em dashes, emojis, and manual line breaks within paragraphs unless I ask for them.
